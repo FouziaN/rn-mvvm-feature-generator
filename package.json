@@ -1,0 +1,178 @@
+{
+	"name": "rn-mvvm-feature-generator",
+	"displayName": "React Native MVVM Feature Generator",
+	"description": "Scaffold scalable React Native features using the MVVM architecture pattern. Generates View, ViewModel, Service, and Types files with one command.",
+	"version": "0.5.2",
+	"publisher": "fouzianaaz",
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Other",
+		"Snippets"
+	],
+	"keywords": [
+		"react-native",
+		"mvvm",
+		"scaffolding",
+		"generator",
+		"architecture",
+		"typescript",
+		"boilerplate"
+	],
+	"icon": "assets/icon.png",
+	"galleryBanner": {
+		"color": "#0B0F1A",
+		"theme": "dark"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/your-username/react-native-mvvm-generator"
+	},
+	"bugs": {
+		"url": "https://github.com/your-username/react-native-mvvm-generator/issues"
+	},
+	"homepage": "https://github.com/your-username/react-native-mvvm-generator#readme",
+	"license": "MIT",
+	"main": "./out/extension.js",
+	"activationEvents": [],
+	"contributes": {
+		"commands": [
+			{
+				"command": "rnMvvm.createFeature",
+				"title": "RN MVVM: Create Feature",
+				"category": "React Native MVVM"
+			},
+			{
+				"command": "rnMvvm.createFeatureHere",
+				"title": "RN MVVM: Create Feature in This Folder",
+				"category": "React Native MVVM"
+			},
+			{
+				"command": "rnMvvm.openFeature",
+				"title": "RN MVVM: Open Feature",
+				"category": "React Native MVVM"
+			},
+			{
+				"command": "rnMvvm.convertToMvvm",
+				"title": "RN MVVM: Convert to MVVM",
+				"category": "React Native MVVM"
+			},
+			{
+				"command": "rnMvvm.generateWithAi",
+				"title": "RN MVVM: Generate with AI",
+				"category": "React Native MVVM"
+			}
+		],
+		"menus": {
+			"explorer/context": [
+				{
+					"command": "rnMvvm.createFeatureHere",
+					"when": "explorerResourceIsFolder",
+					"group": "2_workspace"
+				},
+				{
+					"command": "rnMvvm.convertToMvvm",
+					"when": "resourceExtname =~ /\\.(tsx|jsx|ts|js)$/",
+					"group": "2_workspace"
+				}
+			]
+		},
+		"configuration": {
+			"title": "React Native MVVM Generator",
+			"properties": {
+				"rnMvvm.language": {
+					"type": "string",
+					"enum": [
+						"typescript",
+						"javascript"
+					],
+					"default": "typescript",
+					"description": "Default language for generated files."
+				},
+				"rnMvvm.defaultBaseFolder": {
+					"type": "string",
+					"default": "src/features",
+					"description": "Default base folder (relative to workspace root) where features are created."
+				},
+				"rnMvvm.useIndexFile": {
+					"type": "boolean",
+					"default": true,
+					"description": "Generate an index file that re-exports the feature's View."
+				},
+				"rnMvvm.styleStrategy": {
+					"type": "string",
+					"enum": [
+						"stylesheet",
+						"inline",
+						"none"
+					],
+					"default": "stylesheet",
+					"description": "How the generated View handles styling."
+				},
+				"rnMvvm.overwritePolicy": {
+					"type": "string",
+					"enum": [
+						"prompt",
+						"skip",
+						"overwrite"
+					],
+					"default": "prompt",
+					"description": "What to do if the target folder or files already exist."
+				},
+				"rnMvvm.stateAdapter": {
+					"type": "string",
+					"enum": [
+						"useState",
+						"zustand",
+						"redux",
+						"tanstack-query",
+						"jotai"
+					],
+					"enumDescriptions": [
+						"React built-in useState — no extra dependencies",
+						"Lightweight global store with Zustand",
+						"Redux Toolkit slice with useSelector / useDispatch",
+						"Server state management with TanStack Query",
+						"Atomic state management with Jotai"
+					],
+					"default": "useState",
+					"description": "Default state management library for generated ViewModels."
+				},
+				"rnMvvm.generateTests": {
+					"type": "boolean",
+					"default": true,
+					"description": "Generate ViewModel and View test files alongside each feature."
+				},
+				"rnMvvm.anthropicApiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Anthropic API key for AI-powered feature generation (RN MVVM: Generate with AI)."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"lint": "eslint src --ext ts",
+		"test": "node ./out/test/runTest.js",
+		"package": "vsce package",
+		"publish": "vsce publish"
+	},
+	"devDependencies": {
+		"@types/node": "^20.11.0",
+		"@types/vscode": "^1.85.0",
+		"@typescript-eslint/eslint-plugin": "^7.0.0",
+		"@typescript-eslint/parser": "^7.0.0",
+		"@vscode/vsce": "^2.24.0",
+		"eslint": "^8.57.0",
+		"typescript": "^5.3.3"
+	},
+	"__metadata": {
+		"installedTimestamp": 1777006843129,
+		"targetPlatform": "undefined",
+		"size": 153042
+	}
+}
