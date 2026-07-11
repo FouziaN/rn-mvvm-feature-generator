@@ -2,8 +2,8 @@
   "name": "react-native-mvvm-generator",
   "displayName": "React Native MVVM Generator",
   "description": "Scaffold scalable React Native features using the MVVM architecture pattern. Generates View, ViewModel, Service, and Types files with one command.",
-  "version": "0.1.0",
-  "publisher": "your-publisher-id",
+  "version": "0.5.3",
+  "publisher": "fouzianaaz",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -27,12 +27,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/react-native-mvvm-generator"
+    "url": "https://github.com/FouziaN/rn-mvvm-feature-generator"
   },
   "bugs": {
-    "url": "https://github.com/your-username/react-native-mvvm-generator/issues"
+    "url": "https://github.com/FouziaN/rn-mvvm-feature-generator/issues"
   },
-  "homepage": "https://github.com/your-username/react-native-mvvm-generator#readme",
+  "homepage": "https://github.com/FouziaN/rn-mvvm-feature-generator#readme",
   "license": "MIT",
   "main": "./out/extension.js",
   "activationEvents": [],
