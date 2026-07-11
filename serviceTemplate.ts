@@ -1,16 +1,18 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.serviceTemplate = serviceTemplate;
-function serviceTemplate(ctx) {
-    const { names, language } = ctx;
-    const ext = language === 'typescript' ? 'ts' : 'js';
-    const isTs = language === 'typescript';
-    const typeImport = isTs
-        ? `import type { ${names.pascal}Data } from './${names.camel}Types';\n\n`
-        : '';
-    const returnType = isTs ? `: Promise<${names.pascal}Data>` : '';
-    const bodyReturnType = isTs ? `: Promise<${names.pascal}Data>` : '';
-    const contents = `${typeImport}/**
+import { TemplateContext, GeneratedFile } from './types';
+
+export function serviceTemplate(ctx: TemplateContext): GeneratedFile {
+  const { names, language } = ctx;
+  const ext = language === 'typescript' ? 'ts' : 'js';
+  const isTs = language === 'typescript';
+
+  const typeImport = isTs
+    ? `import type { ${names.pascal}Data } from './${names.camel}Types';\n\n`
+    : '';
+
+  const returnType = isTs ? `: Promise<${names.pascal}Data>` : '';
+  const bodyReturnType = isTs ? `: Promise<${names.pascal}Data>` : '';
+
+  const contents = `${typeImport}/**
  * Service layer for the ${names.pascal} feature.
  *
  * The service owns all side effects: HTTP calls, local storage, analytics,
@@ -48,9 +50,9 @@ export const ${names.camel}Service = {
   update${names.pascal},
 };
 `;
-    return {
-        relativePath: `${names.camel}Service.${ext}`,
-        contents,
-    };
+
+  return {
+    relativePath: `${names.camel}Service.${ext}`,
+    contents,
+  };
 }
-//# sourceMappingURL=serviceTemplate.js.map

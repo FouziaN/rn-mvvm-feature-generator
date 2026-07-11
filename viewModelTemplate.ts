@@ -1,15 +1,16 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.viewModelTemplate = viewModelTemplate;
-function viewModelTemplate(ctx) {
-    const { names, language } = ctx;
-    const ext = language === 'typescript' ? 'ts' : 'js';
-    const isTs = language === 'typescript';
-    const typeImports = isTs
-        ? `import type { ${names.pascal}Data } from './${names.camel}Types';\n`
-        : '';
-    const stateType = isTs
-        ? `
+import { TemplateContext, GeneratedFile } from './types';
+
+export function viewModelTemplate(ctx: TemplateContext): GeneratedFile {
+  const { names, language } = ctx;
+  const ext = language === 'typescript' ? 'ts' : 'js';
+  const isTs = language === 'typescript';
+
+  const typeImports = isTs
+    ? `import type { ${names.pascal}Data } from './${names.camel}Types';\n`
+    : '';
+
+  const stateType = isTs
+    ? `
 interface ${names.pascal}State {
   isLoading: boolean;
   error: string | null;
@@ -25,12 +26,15 @@ export interface Use${names.pascal}ViewModelResult {
   actions: ${names.pascal}Actions;
 }
 `
-        : '';
-    const hookSignature = isTs
-        ? `export function use${names.pascal}ViewModel(): Use${names.pascal}ViewModelResult {`
-        : `export function use${names.pascal}ViewModel() {`;
-    const initialStateType = isTs ? `<${names.pascal}State>` : '';
-    const contents = `import { useCallback, useEffect, useState } from 'react';
+    : '';
+
+  const hookSignature = isTs
+    ? `export function use${names.pascal}ViewModel(): Use${names.pascal}ViewModelResult {`
+    : `export function use${names.pascal}ViewModel() {`;
+
+  const initialStateType = isTs ? `<${names.pascal}State>` : '';
+
+  const contents = `import { useCallback, useEffect, useState } from 'react';
 import { ${names.camel}Service } from './${names.camel}Service';
 ${typeImports}${stateType}
 ${hookSignature}
@@ -63,9 +67,9 @@ ${hookSignature}
   };
 }
 `;
-    return {
-        relativePath: `use${names.pascal}ViewModel.${ext}`,
-        contents,
-    };
+
+  return {
+    relativePath: `use${names.pascal}ViewModel.${ext}`,
+    contents,
+  };
 }
-//# sourceMappingURL=viewModelTemplate.js.map
