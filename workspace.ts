@@ -26,7 +26,11 @@ export async function pickWorkspaceFolder(): Promise<vscode.WorkspaceFolder | un
 export function resolveInsideWorkspace(folder: vscode.WorkspaceFolder, relative: string): string {
   const root = folder.uri.fsPath;
   const abs = path.resolve(root, relative);
-  if (!abs.startsWith(root)) {
+  const rel = path.relative(root, abs);
+  if (rel === '' ) {
+    return abs;
+  }
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
     throw new Error('Resolved path is outside the workspace.');
   }
   return abs;
