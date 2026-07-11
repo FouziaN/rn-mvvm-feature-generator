@@ -1,6 +1,6 @@
 {
   "name": "rn-mvvm-feature-generator",
-  "displayName": "React Native MVVM Generator",
+  "displayName": "React Native MVVM Feature Generator",
   "description": "Scaffold scalable React Native features using the MVVM architecture pattern. Generates View, ViewModel, Service, and Types files with one command.",
   "version": "0.5.3",
   "publisher": "fouzianaaz",
